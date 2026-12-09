@@ -90,7 +90,9 @@ struct LocationAssignmentView: View {
             )
 
             slotCard(
-                title: LocalizedStringResource("Location", comment: "Heading of the location slot in the location assignment sheet."),
+                title: state.location?.printerSlot == nil
+                    ? LocalizedStringResource("Location", comment: "Heading of the location slot in the location assignment sheet.")
+                    : LocalizedStringResource("Printer Slot", comment: "Heading of the location slot in the assignment sheet when it holds a Bambu printer slot, which the spool is mounted in."),
                 systemImage: "mappin.and.ellipse",
                 filled: state.location?.name,
                 isScanning: state.scanning == .location,
@@ -112,7 +114,9 @@ struct LocationAssignmentView: View {
             Spacer()
         }
         .padding(.top)
-        .navigationTitle("Assign Spools")
+        .navigationTitle(initialPrinterSlot == nil
+                         ? Text("Assign Spools")
+                         : Text("Mount Spools", comment: "Title of the scan session when opened on a Bambu printer slot from the Printer tab or a slot tag."))
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") { dismiss() }

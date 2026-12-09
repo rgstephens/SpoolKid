@@ -6284,6 +6284,29 @@
         }
       }
     },
+    "Mount Spools" : {
+      "comment" : "Title of the scan session when opened on a Bambu printer slot from the Printer tab or a slot tag.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spulen einlegen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vstavljanje kolutov"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装入料盘"
+          }
+        }
+      }
+    },
     "Mounted %@ in %@ · present the next spool" : {
       "comment" : "Status line after a spool was mounted in a printer slot. First %@ is the spool name, second %@ the slot name.",
       "localizations" : {
@@ -6430,6 +6453,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打印机设置"
+          }
+        }
+      }
+    },
+    "Printer Slot" : {
+      "comment" : "Heading of the location slot in the assignment sheet when it holds a Bambu printer slot, which the spool is mounted in.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckerslot"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reža tiskalnika"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机槽位"
           }
         }
       }
