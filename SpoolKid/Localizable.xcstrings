@@ -12,35 +12,6 @@
       "comment" : "Spool or filament ID number shown next to its name on its page. %lld is the ID.",
       "shouldTranslate" : false
     },
-    "%@ (now %@)" : {
-      "comment" : "Printer slot picker choice already taken by another location. First %@ is the slot name, second that location's name.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ (jetzt %2$@)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ (now %2$@)"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ (zdaj %2$@)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@（当前为 %2$@）"
-          }
-        }
-      }
-    },
     "%@ — %@ on the scale" : {
       "comment" : "Date and gross weight of a spool's last weighing. First %@ is a date and time, second %@ the weight such as 1238 g.",
       "localizations" : {
@@ -6054,6 +6025,29 @@
         }
       }
     },
+    "BamBuddy reports %@ in this slot." : {
+      "comment" : "Line on a printer slot tag's scan result. %@ is the filament the printer reports in the slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laut BamBuddy ist %@ in diesem Slot."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy poroča, da je v tej reži %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 报告此槽位中为 %@。"
+          }
+        }
+      }
+    },
     "BamBuddy saved the spool in %@, but the printer has not confirmed it yet. Check the slot on the printer." : {
       "comment" : "Notice after mounting a spool when the printer did not report the new filament in time. %@ is the slot name.",
       "localizations" : {
@@ -6198,29 +6192,6 @@
         }
       }
     },
-    "Create Location" : {
-      "comment" : "Button on a Bambu printer slot row that creates a location standing for the slot.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standort erstellen"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ustvari lokacijo"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "创建位置"
-          }
-        }
-      }
-    },
     "External %lld" : {
       "comment" : "Name of one of a Bambu printer's external spool holders when it has more than one. %lld is the holder number.",
       "localizations" : {
@@ -6244,6 +6215,52 @@
         }
       }
     },
+    "Mount a Spool Here" : {
+      "comment" : "Button on a printer slot tag's scan result that starts mounting a spool in the slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spule hier einlegen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vstavi kolut sem"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此装入料盘"
+          }
+        }
+      }
+    },
+    "Mount a Spool…" : {
+      "comment" : "Menu item on a Bambu printer slot row that starts mounting a spool in the slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spule einlegen …"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vstavi kolut …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装入料盘…"
+          }
+        }
+      }
+    },
     "Mount needs Spoolman as SpoolKid's library, because BamBuddy assigns Spoolman spools." : {
       "comment" : "Warning in BamBuddy settings when SpoolKid's library is not Spoolman.",
       "localizations" : {
@@ -6263,6 +6280,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "装入功能需要以 Spoolman 作为 SpoolKid 的耗材库，因为 BamBuddy 分配的是 Spoolman 料盘。"
+          }
+        }
+      }
+    },
+    "Mounted %@ in %@ · present the next spool" : {
+      "comment" : "Status line after a spool was mounted in a printer slot. First %@ is the spool name, second %@ the slot name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@ eingelegt · nächste Spule vorhalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mounted %1$@ in %2$@ · present the next spool"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vstavljen v %2$@ · pokažite naslednji kolut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将 %1$@ 装入 %2$@ · 请出示下一个料盘"
           }
         }
       }
@@ -6291,7 +6337,7 @@
       }
     },
     "Mounting %@ in %@…" : {
-      "comment" : "Status while BamBuddy mounts a spool in a printer slot. First %@ is the spool name, second the slot name.",
+      "comment" : "Status line while a spool is being mounted in a printer slot. First %@ is the spool name, second %@ the slot name.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6315,35 +6361,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在将 %1$@ 装入 %2$@…"
-          }
-        }
-      }
-    },
-    "Moved to %@, but BamBuddy did not mount it: %@" : {
-      "comment" : "Notice when the spool's location was set but BamBuddy refused the slot assignment. First %@ is the location, second BamBuddy's reason.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach %1$@ verschoben, aber BamBuddy hat sie nicht eingesetzt: %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Moved to %1$@, but BamBuddy did not mount it: %2$@"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premaknjeno v %1$@, vendar ga BamBuddy ni vstavil: %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已移至 %1$@，但 BamBuddy 未装入：%2$@"
           }
         }
       }
@@ -6417,25 +6434,25 @@
         }
       }
     },
-    "Printer Slot" : {
-      "comment" : "Section header on a location's page for mapping it to a Bambu printer slot.",
+    "Printer slot tag" : {
+      "comment" : "Heading of the scan result for a tag that labels a Bambu printer slot.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Druckerfach"
+            "value" : "Druckerslot-Tag"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reža tiskalnika"
+            "value" : "Oznaka reže tiskalnika"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打印机槽位"
+            "value" : "打印机槽位标签"
           }
         }
       }
@@ -6532,52 +6549,6 @@
         }
       }
     },
-    "Scanning a spool and then this location's tag mounts the spool in the slot through BamBuddy." : {
-      "comment" : "Footer of the Printer Slot section on a location's page.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du eine Spule und dann den Tag dieses Standorts scannst, setzt BamBuddy die Spule in dieses Fach ein."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Če skenirate kolut in nato nalepko te lokacije, BamBuddy kolut vstavi v to režo."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "先扫描料盘，再扫描此位置的标签，BamBuddy 就会将料盘装入该槽位。"
-          }
-        }
-      }
-    },
-    "Slot" : {
-      "comment" : "Label of the picker on a location's page that makes the location stand for a Bambu printer slot.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fach"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reža"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "槽位"
-          }
-        }
-      }
-    },
     "Slot %lld-%lld" : {
       "comment" : "Fallback name of a Bambu filament slot of an unknown unit type. First %lld is the unit id, second the slot number.",
       "localizations" : {
@@ -6607,6 +6578,29 @@
         }
       }
     },
+    "Slot Actions" : {
+      "comment" : "Accessibility label of the menu button on a Bambu printer slot row.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot-Aktionen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejanja reže"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "槽位操作"
+          }
+        }
+      }
+    },
     "That address answered with a web page, not BamBuddy's API. Check the address and port." : {
       "comment" : "Error when the BamBuddy address returned HTML instead of JSON.",
       "localizations" : {
@@ -6626,6 +6620,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该地址返回的是网页，而不是 BamBuddy 的 API。请检查地址和端口。"
+          }
+        }
+      }
+    },
+    "That tag identifies a spool or filament. Unlink it from the Tags tab first, or use another tag." : {
+      "comment" : "Notice when writing a printer slot tag onto a tag that a spool or filament already uses.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Tag gehört zu einer Spule oder einem Filament. Trenne ihn zuerst im Tab „Tags“ oder nimm einen anderen Tag."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta oznaka pripada kolutu ali filamentu. Najprej jo odvežite v zavihku Oznake ali uporabite drugo oznako."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此标签属于某个料盘或耗材。请先在“标签”标签页中取消关联，或使用其他标签。"
           }
         }
       }
@@ -6653,25 +6670,54 @@
         }
       }
     },
-    "The location could not be created." : {
-      "comment" : "Notice when creating a location for a printer slot failed and no reason is known.",
+    "The spool was not mounted in %@: %@" : {
+      "comment" : "Notice when a spool could not be mounted in a printer slot. First %@ is the slot name, second the reason.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Standort konnte nicht erstellt werden."
+            "value" : "Die Spule wurde nicht in %1$@ eingelegt: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The spool was not mounted in %1$@: %2$@"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokacije ni bilo mogoče ustvariti."
+            "value" : "Kolut ni bil vstavljen v %1$@: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法创建位置。"
+            "value" : "料盘未装入 %1$@：%2$@"
+          }
+        }
+      }
+    },
+    "This tag is a printer slot. To mount spools, choose BamBuddy as the printer in Settings." : {
+      "comment" : "Notice after scanning a printer slot tag while BamBuddy is not set up as the printer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Tag steht für einen Druckerslot. Um Spulen einzulegen, wähle in den Einstellungen BamBuddy als Drucker."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta oznaka označuje režo tiskalnika. Za vstavljanje kolutov v nastavitvah izberite BamBuddy kot tiskalnik."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此标签代表打印机槽位。要装入料盘，请在设置中选择 BamBuddy 作为打印机。"
           }
         }
       }
@@ -6695,6 +6741,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在 BamBuddy 设置中开启 Spoolman。SpoolKid 装入的是 Spoolman 料盘，而 BamBuddy 会将其与内置库存分开管理。"
+          }
+        }
+      }
+    },
+    "Write Slot Tag" : {
+      "comment" : "Menu item on a Bambu printer slot row that writes an NFC tag standing for the slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot-Tag schreiben"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapiši oznako reže"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写入槽位标签"
           }
         }
       }

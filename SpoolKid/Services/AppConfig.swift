@@ -109,8 +109,6 @@ nonisolated struct AppConfig {
     static let bamBuddyURLKey = "bambuddy_url"                               // String, unregistered
     static let bamBuddyPrinterIdKey = "bambuddy_printer_id"                  // Int, unregistered
     static let bamBuddyPrinterNameKey = "bambuddy_printer_name"              // String, unregistered
-    /// `[location uuid: BambuSlot]` as JSON (`PrinterSlotMappingStore`).
-    static let printerSlotMappingsKey = "printer_slot_mappings"              // Data, unregistered
     static let loadoutMinimumRemainingKey = "loadout_minimum_remaining"      // Double, default 10 (grams)
     /// Whether the planner may use multi-colour spools, matched on any colour.
     static let loadoutIncludesMultiColorKey = "loadout_includes_multi_color" // Bool, unregistered (default false)

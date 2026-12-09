@@ -2,13 +2,14 @@
 //  SlotMount.swift
 //  SpoolKid
 //
-//  Purpose: Mount — what happens after a spool is moved to a location that
-//  stands for a Bambu printer slot. The library move (the Spoolman location)
-//  has already happened; this tells BamBuddy, which records the spool in the
-//  slot and configures the printer (issue #1).
+//  Purpose: Mount — putting a spool into a Bambu printer slot through
+//  BamBuddy (issue #1). BamBuddy records the spool in the slot and configures
+//  the printer. Spoolman's own location field is left alone, as BamBuddy
+//  leaves it: the slot assignment lives in BamBuddy.
 //
-//  Called from every single-spool move into a location: the guided scan flow
-//  and the location page's "Assign a Spool".
+//  Called wherever a printer slot tag can be scanned or a slot picked: the
+//  guided scan session (which the Printer tab and the scan hub open) and the
+//  Spool page's location scan.
 //
 
 //
@@ -21,37 +22,41 @@ import Foundation
 
 @MainActor
 enum SlotMount {
-    /// The slot a location stands for, when Mount applies at all: BamBuddy is
-    /// the printer, and the library is Spoolman (BamBuddy assigns Spoolman
-    /// spool ids, which no other backend's ids are).
-    static func slot(
-        forLocationNamed name: String, store: SpoolDataStore,
-        defaults: UserDefaults = .standard
-    ) -> BambuSlot? {
-        guard store.capabilities.kind == .spoolman, BamBuddyService.isActive(defaults: defaults),
-              let record = store.locationRegistry?.record(named: name) else { return nil }
-        return PrinterSlotMappingStore(defaults: defaults).slot(for: record.uuid)
+    /// Why a spool cannot be mounted right now, or nil when it can: BamBuddy
+    /// has to be the printer, and the library Spoolman (BamBuddy assigns
+    /// Spoolman spool ids, which no other backend's ids are).
+    static func unavailableReason(store: SpoolDataStore, defaults: UserDefaults = .standard) -> String? {
+        if store.capabilities.kind != .spoolman {
+            return String(localized: "Mount needs Spoolman as SpoolKid's library, because BamBuddy assigns Spoolman spools.", comment: "Warning in BamBuddy settings when SpoolKid's library is not Spoolman.")
+        }
+        if !BamBuddyService.isActive(defaults: defaults) {
+            return String(localized: "This tag is a printer slot. To mount spools, choose BamBuddy as the printer in Settings.", comment: "Notice after scanning a printer slot tag while BamBuddy is not set up as the printer.")
+        }
+        return nil
     }
 
-    /// Mounts the spool when the location is a slot. Returns what to tell the
-    /// user, or nil when nothing needs saying (not a slot).
-    static func mountIfSlot(
-        spoolId: Int, locationName: String, store: SpoolDataStore,
+    static func mount(
+        spoolId: Int, slot: BambuSlot, slotName: String, store: SpoolDataStore,
         bamBuddy: BamBuddyService? = nil
-    ) async -> Result? {
-        let bamBuddy = bamBuddy ?? .shared
-        guard let slot = slot(forLocationNamed: locationName, store: store) else { return nil }
+    ) async -> Result {
+        if let reason = unavailableReason(store: store) {
+            return Result(outcome: .failed(reason), slotName: slotName)
+        }
         let filament = store.spools.first { $0.id == spoolId }?.filament
-        let outcome = await bamBuddy.mount(
+        let outcome = await (bamBuddy ?? .shared).mount(
             spoolId: spoolId, at: slot,
             expectedMaterial: filament?.material, expectedColorHex: filament?.colorHex)
-        return Result(outcome: outcome, slotName: slot.displayName(), locationName: locationName)
+        return Result(outcome: outcome, slotName: slotName)
     }
 
     struct Result: Equatable {
         let outcome: BamBuddyMountOutcome
         let slotName: String
-        let locationName: String
+
+        var didMount: Bool {
+            if case .failed = outcome { return false }
+            return true
+        }
 
         /// Something the user must act on or know about. Nil when it worked.
         var problem: String? {
@@ -63,7 +68,7 @@ enum SlotMount {
             case .savedNotConfirmed:
                 return String(localized: "BamBuddy saved the spool in \(slotName), but the printer has not confirmed it yet. Check the slot on the printer.", comment: "Notice after mounting a spool when the printer did not report the new filament in time. %@ is the slot name.")
             case .failed(let reason):
-                return String(localized: "Moved to \(locationName), but BamBuddy did not mount it: \(reason)", comment: "Notice when the spool's location was set but BamBuddy refused the slot assignment. First %@ is the location, second BamBuddy's reason.")
+                return String(localized: "The spool was not mounted in \(slotName): \(reason)", comment: "Notice when a spool could not be mounted in a printer slot. First %@ is the slot name, second the reason.")
             }
         }
 

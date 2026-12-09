@@ -3,11 +3,10 @@
 //  SpoolKid
 //
 //  Purpose: The Printer tab when the printer is a Bambu Lab one behind
-//  BamBuddy: each AMS and external slot, what the printer says it holds, and
-//  the location that stands for it. A slot without a location gets one here,
-//  ready for a tag to be written on its page (issue #1).
-//
-//  Read-only towards the printer: loading a spool is Mount, from a scan.
+//  BamBuddy: each AMS and external slot and what the printer says it holds
+//  (issue #1). The slots come from BamBuddy; SpoolKid keeps none of its own.
+//  Each slot can mount a spool (the guided session, opened on the slot) and
+//  write a slot tag, which mounts whatever spool is scanned before it.
 //
 
 //
@@ -24,20 +23,43 @@ struct BamBuddyTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showSettings = false
     @State private var refreshError: String?
-    /// Bumped after a mapping changes, so rows re-read the mapping store.
-    @State private var mappingRevision = 0
+    @Environment(\.readerAvailability) private var readers
+    @StateObject private var nfcManager = NFCManager()
+    @State private var mountTarget: MountTarget?
     @AppStorage(AppConfig.bamBuddyURLKey) private var address = ""
+
+    struct MountTarget: Identifiable {
+        let slot: BambuSlot
+        let name: String
+        var id: BambuSlot { slot }
+    }
 
     var body: some View {
         NavigationStack {
             content
-                // Back from a location page, whose slot may have changed.
-                .onAppear { mappingRevision += 1 }
                 .navigationDestination(isPresented: $showSettings) { BamBuddySettingsView() }
         }
         .task { await connectIfNeeded() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await connectIfNeeded() } }
+        }
+        .sheet(item: $mountTarget, onDismiss: { Task { await refresh() } }) { target in
+            NavigationStack {
+                LocationAssignmentView(initialLocationName: target.name, initialPrinterSlot: target.slot)
+            }
+        }
+        .onChange(of: nfcManager.lastLocationWrite) { _, result in
+            switch result {
+            case .written(let uid):
+                // The tag may have labelled a location before; it no longer does.
+                if let uid { _ = store.locationRegistry?.detachTag(uid: uid) }
+            case .blocked:
+                store.postSaveNotice(String(localized: "That tag identifies a spool or filament. Unlink it from the Tags tab first, or use another tag.", comment: "Notice when writing a printer slot tag onto a tag that a spool or filament already uses."), record: bamBuddy.selectedPrinter?.name ?? "BamBuddy")
+            case .failed(let reason):
+                store.postSaveNotice(reason, record: bamBuddy.selectedPrinter?.name ?? "BamBuddy")
+            case nil:
+                break
+            }
         }
     }
 
@@ -144,7 +166,6 @@ struct BamBuddyTabView: View {
 
     private func slotRow(_ slot: BambuSlot, tray: BamBuddyTray?, status: BamBuddyPrinterStatus) -> some View {
         let name = slot.displayName(numberExternal: status.hasSeveralExternalHolders)
-        let location = locationName(for: slot)
         return HStack(spacing: 12) {
             Circle()
                 .fill(tray?.colorHex.flatMap { Color(hex: $0) } ?? Color.secondary.opacity(0.15))
@@ -157,53 +178,48 @@ struct BamBuddyTabView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            if let location {
-                NavigationLink {
-                    LocationDetailView(store: store, locationName: location)
+            if store.capabilities.kind == .spoolman {
+                Menu {
+                    Button {
+                        mountTarget = MountTarget(slot: slot, name: tagName(for: name))
+                    } label: {
+                        Label {
+                            Text("Mount a Spool…", comment: "Menu item on a Bambu printer slot row that starts mounting a spool in the slot.")
+                        } icon: {
+                            Image(systemName: "arrow.down.to.line")
+                        }
+                    }
+                    if readers.deviceReadsNFC {
+                        Button {
+                            nfcManager.writeLocationTag(
+                                .printerSlot(slot, name: tagName(for: name)),
+                                // A spool's or filament's tag is refused: it would
+                                // stop identifying that spool.
+                                blockedUIDs: store.tagMappedUIDs.union(store.filamentTagUIDs)
+                            )
+                        } label: {
+                            Label {
+                                Text("Write Slot Tag", comment: "Menu item on a Bambu printer slot row that writes an NFC tag standing for the slot.")
+                            } icon: {
+                                Image(systemName: "wave.3.right")
+                            }
+                        }
+                        .disabled(nfcManager.isScanning)
+                    }
                 } label: {
-                    Text(verbatim: location)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Image(systemName: "ellipsis.circle")
+                        .imageScale(.large)
+                        .accessibilityLabel(Text("Slot Actions", comment: "Accessibility label of the menu button on a Bambu printer slot row."))
                 }
-                .fixedSize()
-            } else if store.capabilities.kind == .spoolman {
-                Button {
-                    Task { await createLocation(for: slot, named: name) }
-                } label: {
-                    Text("Create Location", comment: "Button on a Bambu printer slot row that creates a location standing for the slot.")
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
             }
         }
         .accessibilityIdentifier("bambuddy.slot.\(slot.amsId).\(slot.trayId)")
     }
 
-    private func locationName(for slot: BambuSlot) -> String? {
-        // Read so the body re-renders when a mapping changes.
-        _ = mappingRevision
-        guard let uuid = PrinterSlotMappingStore().location(for: slot) else { return nil }
-        return store.registeredLocations.first { $0.uuid == uuid }?.name
-    }
-
-    /// "<printer> AMS 1 · Slot 2", mapped to the slot. Its tag is written from
-    /// its page, like any location's.
-    private func createLocation(for slot: BambuSlot, named slotName: String) async {
-        let printer = bamBuddy.selectedPrinter?.name ?? "BamBuddy"
-        let name = "\(printer) \(slotName)"
-        let outcome = await store.addLocation(name: name)
-        guard outcome.isSuccess, let record = store.locationRegistry?.record(named: name) else {
-            store.postSaveNotice(
-                outcome.note(locationName: name, storage: store.capabilities.storagePlace)
-                    ?? String(localized: "The location could not be created.", comment: "Notice when creating a location for a printer slot failed and no reason is known."),
-                record: name)
-            return
-        }
-        if let note = outcome.note(locationName: name, storage: store.capabilities.storagePlace) {
-            store.postSaveNotice(note, record: name)
-        }
-        PrinterSlotMappingStore().set(slot, for: record.uuid)
-        mappingRevision += 1
+    /// The name on a slot tag and in the session: "P1S AMS 1 · Slot 2".
+    private func tagName(for slotName: String) -> String {
+        guard let printer = bamBuddy.selectedPrinter?.name else { return slotName }
+        return "\(printer) \(slotName)"
     }
 
     private func connectIfNeeded() async {

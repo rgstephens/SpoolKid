@@ -11,10 +11,10 @@ Branch: `feat/bambuddy-mount`. Issue: https://github.com/rgstephens/SpoolKid/iss
 | R3 | Location tags for Bambu filament positions (AMS n slots, AMS-HT, External) | Issue body, Summary step 1 |
 | R4 | Mount: scan spool tag, then slot tag → BamBuddy assignment | Issue body, Summary step 2–3 |
 | R5 | Talk to BamBuddy REST, not printer MQTT | Issue body, Decision |
-| R6 | Also set Spoolman `location` on mount | Issue body, "Updating Spoolman's location alone…" |
+| R6 | ~~Also set Spoolman `location` on mount~~ → leave Spoolman's location alone (BamBuddy's slot assignment is the record) | Issue body; superseded by owner decision 8 Dec 2026 (chat) |
 | R7 | API key auth (`X-API-Key`), check Spoolman mode, min version | Issue body, API table + Scope 2 |
-| R8 | Map location UUID → slot inside SpoolKid; tag format unchanged | Issue body, Scope 3 |
-| R9 | Offer slots from live AMS layout when mapping | Issue body, Scope 3 |
+| R8 | ~~Map location UUID → slot; tag format unchanged~~ → slot tags carry the slot (location payload + `slot`, still v1); no slot locations or mapping | Issue body Scope 3; superseded by owner decision 8 Dec 2026 (chat: "re-work #2") |
+| R9 | Slots come from BamBuddy's live AMS layout (Printer tab), not SpoolKid data | Issue body Scope 3 + owner question 8 Dec 2026 |
 | R10 | Read-back via `/status`; report printer didn't confirm on timeout | Issue body, Scope 4 |
 | R11 | Read-only AMS grid in the Printer tab | Issue body, Scope 5 + owner decision 8 Dec 2026 (chat) |
 | R12 | Either/or printer kind (U1 or BamBuddy) | Owner decision 8 Dec 2026 (chat) |
@@ -44,3 +44,15 @@ Branch: `feat/bambuddy-mount`. Issue: https://github.com/rgstephens/SpoolKid/iss
   - BamBuddy stopped: notice "Moved to …, but BamBuddy did not mount it: … could not be reached"
 - Not exercised in the simulator: NFC scan path (no NFC); it calls the same `SlotMount` helper.
 - Follow-ups: when a new spool is mounted into a slot, move the previous spool out of the slot location in Spoolman; bulk assignment and Manage Locations moves don't mount; welcome guide still offers only the U1; full printer-protocol refactor.
+
+## Rework (8 Dec 2026, owner: "re-work #2; leave the spoolman location alone")
+- [x] `LocationTagPayload.slot` + `printerSlot(_:name:)` (deterministic uuid, version stays 1)
+- [x] Guided session mounts when the location is a slot; slot not sticky after a mount
+- [x] Spool page location scan and scan hub (Printer slot tag card, Mount a Spool Here) handle slot tags
+- [x] Printer tab: per-slot Mount a Spool… and Write Slot Tag; removed Create Location
+- [x] Removed PrinterSlotMappingStore, PrinterSlotSection, LocationDetailView hooks, mapping key
+- [x] Spoolman location is never written by Mount
+- [x] Catalog: 10 new strings translated, 7 obsolete entries removed
+- [x] Tests: PrinterSlotTagTests (payload, reducer, results, gating)
+- [x] Full suite: only failures are the same ones on main (stale sign-in catalog entry; 10 UI tests checked on main)
+- [x] E2E: Printer tab → Mount a Spool… → spool 1 into AMS 1 · Slot 2; fake BamBuddy got `{ams_id 0, tray_id 1, spoolman_spool_id 1, move true}`, read-back confirmed, Spoolman location still "Shelf"
