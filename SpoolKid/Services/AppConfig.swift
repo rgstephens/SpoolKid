@@ -104,6 +104,11 @@ nonisolated struct AppConfig {
     static let printerAddressKey = "printer_address"                         // String, unregistered
     static let printerNameKey = "printer_name"                               // String, unregistered
     static let printerAssignmentWatchKey = "printer_assignment_watch"        // Data, unregistered
+    /// Which printer integration is in use (`PrinterKind.rawValue`).
+    static let printerKindKey = "printer_kind"                               // String, unregistered (default snapmakerU1)
+    static let bamBuddyURLKey = "bambuddy_url"                               // String, unregistered
+    static let bamBuddyPrinterIdKey = "bambuddy_printer_id"                  // Int, unregistered
+    static let bamBuddyPrinterNameKey = "bambuddy_printer_name"              // String, unregistered
     static let loadoutMinimumRemainingKey = "loadout_minimum_remaining"      // Double, default 10 (grams)
     /// Whether the planner may use multi-colour spools, matched on any colour.
     static let loadoutIncludesMultiColorKey = "loadout_includes_multi_color" // Bool, unregistered (default false)

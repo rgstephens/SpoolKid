@@ -30,9 +30,25 @@ struct SettingsView: View {
     @AppStorage(AppConfig.writeOpacityToTagsKey) private var writeOpacityToTags: Bool = true
     @AppStorage(AppConfig.printerAddressKey) private var printerAddress = ""
     @AppStorage(AppConfig.printerNameKey) private var printerName = PrinterProfile.snapmakerU1.name
+    @AppStorage(AppConfig.printerKindKey) private var printerKindRaw = PrinterKind.snapmakerU1.rawValue
+    @AppStorage(AppConfig.bamBuddyURLKey) private var bamBuddyAddress = ""
+    @AppStorage(AppConfig.bamBuddyPrinterNameKey) private var bamBuddyPrinterName = ""
     @AppStorage(AppConfig.confirmBeforeDeleteKey) private var confirmBeforeDelete: Bool = true
     @AppStorage(AppConfig.selectTextOnFocusKey) private var selectTextOnFocus: Bool = true
     @AppStorage(AppConfig.colorMapIslandBaseDiameterKey) private var colorMapIslandBaseDiameter: Double = 12
+
+    private var printerKind: PrinterKind { PrinterKind(rawValue: printerKindRaw) ?? .snapmakerU1 }
+
+    private var printerRowValue: String {
+        let notSetUp = String(localized: "Not set up", comment: "Settings row value when no printer has been set up yet.")
+        switch printerKind {
+        case .snapmakerU1:
+            return PrinterService.isConfigured(address: printerAddress) ? printerName : notSetUp
+        case .bambuddy:
+            guard BamBuddyService.isConfigured(address: bamBuddyAddress) else { return notSetUp }
+            return bamBuddyPrinterName.isEmpty ? "BamBuddy" : bamBuddyPrinterName
+        }
+    }
 
     private var appVersion: String {
         Bundle.main.appVersion ?? "—"
@@ -53,22 +69,40 @@ struct SettingsView: View {
             }
 
             // The printer is set up here or in the welcome guide; the Printer
-            // tab appears once it is.
+            // tab appears once it is. Snapmaker U1 or BamBuddy, one at a time
+            // (issue #1).
             Section {
+                Picker(selection: $printerKindRaw) {
+                    ForEach(PrinterKind.allCases, id: \.self) { kind in
+                        Text(verbatim: kind.displayName).tag(kind.rawValue)
+                    }
+                } label: {
+                    Text("Printer Type", comment: "Settings picker choosing between the Snapmaker U1 and BamBuddy (Bambu Lab) printer integrations.")
+                }
+                .accessibilityIdentifier("settings.printerKind")
+
                 NavigationLink {
-                    PrinterSettingsView()
+                    switch printerKind {
+                    case .snapmakerU1: PrinterSettingsView()
+                    case .bambuddy: BamBuddySettingsView()
+                    }
                 } label: {
                     HStack {
-                        Label { Text(verbatim: "Snapmaker U1") } icon: { Image(systemName: "printer") }
+                        Label { Text(verbatim: printerKind.displayName) } icon: { Image(systemName: "printer") }
                         Spacer()
-                        Text(PrinterService.isConfigured(address: printerAddress) ? printerName : String(localized: "Not set up", comment: "Settings row value when no printer has been set up yet."))
+                        Text(printerRowValue)
                             .foregroundStyle(.secondary)
                     }
                 }
             } header: {
                 Text("Printer")
             } footer: {
-                Text("Connect your Snapmaker U1 to see what each toolhead holds in the Printer tab.")
+                switch printerKind {
+                case .snapmakerU1:
+                    Text("Connect your Snapmaker U1 to see what each toolhead holds in the Printer tab.")
+                case .bambuddy:
+                    Text("Connect BamBuddy to see your Bambu printer's AMS slots in the Printer tab and mount spools by scanning a spool and then a slot's location tag.", comment: "Settings footer for the BamBuddy printer type.")
+                }
             }
 
             // Tag Writing
