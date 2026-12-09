@@ -42,9 +42,10 @@ enum SlotMount {
         if let reason = unavailableReason(store: store) {
             return Result(outcome: .failed(reason), slotName: slotName)
         }
-        let filament = store.spools.first { $0.id == spoolId }?.filament
+        let spool = store.spools.first { $0.id == spoolId }
+        let filament = spool?.filament
         let outcome = await (bamBuddy ?? .shared).mount(
-            spoolId: spoolId, at: slot,
+            spoolId: spoolId, registered: spool?.registered, at: slot,
             expectedMaterial: filament?.material, expectedColorHex: filament?.colorHex)
         return Result(outcome: outcome, slotName: slotName)
     }

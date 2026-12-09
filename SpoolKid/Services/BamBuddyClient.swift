@@ -90,6 +90,17 @@ nonisolated struct BamBuddyClient: Sendable {
         try await request("GET", "/api/v1/printers/\(printerId)/status")
     }
 
+    /// When Spoolman registered spool `id`, read through BamBuddy from the
+    /// Spoolman BamBuddy uses. Nil when BamBuddy sends no date.
+    func spoolmanSpoolRegistered(id: Int) async throws -> Date? {
+        struct Reply: Decodable {
+            let createdAt: String?
+            enum CodingKeys: String, CodingKey { case createdAt = "created_at" }
+        }
+        let reply: Reply = try await request("GET", "/api/v1/spoolman/inventory/spools/\(id)")
+        return FlexibleDateParser.date(from: reply.createdAt)
+    }
+
     /// Records the spool in the slot and, best-effort, configures the slot on
     /// the printer over MQTT. `move` takes it out of any other slot it held.
     func assign(spoolmanSpoolId: Int, to slot: BambuSlot) async throws {

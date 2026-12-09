@@ -5979,25 +5979,25 @@
         }
       }
     },
-    "BamBuddy keeps your Bambu printer and Spoolman in step. SpoolKid tells it which spool goes into which AMS slot, and BamBuddy sets up the slot on the printer. Leave the key empty if BamBuddy has authentication off; otherwise create a key with the printers read, filaments read and inventory update permissions." : {
+    "BamBuddy keeps your Bambu printer and Spoolman in step. SpoolKid tells it which spool goes into which AMS slot, and BamBuddy sets up the slot on the printer. Leave the key empty if BamBuddy has authentication off; otherwise create a key with the printers read, filaments read, inventory read and inventory update permissions." : {
       "comment" : "Footer of the BamBuddy connection section.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy hält deinen Bambu-Drucker und Spoolman im Gleichklang. SpoolKid teilt BamBuddy mit, welche Spule in welches AMS-Fach kommt, und BamBuddy richtet das Fach am Drucker ein. Lass den Schlüssel leer, wenn die Anmeldung in BamBuddy ausgeschaltet ist; sonst erstelle einen Schlüssel mit den Berechtigungen „Drucker lesen“, „Filamente lesen“ und „Inventar aktualisieren“."
+            "value" : "BamBuddy hält deinen Bambu-Drucker und Spoolman im Gleichklang. SpoolKid teilt BamBuddy mit, welche Spule in welches AMS-Fach kommt, und BamBuddy richtet das Fach am Drucker ein. Lass den Schlüssel leer, wenn die Anmeldung in BamBuddy ausgeschaltet ist; sonst erstelle einen Schlüssel mit den Berechtigungen „Drucker lesen“, „Filamente lesen“, „Inventar lesen“ und „Inventar aktualisieren“."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy usklajuje vaš tiskalnik Bambu in Spoolman. SpoolKid mu sporoči, kateri kolut gre v katero režo AMS, BamBuddy pa režo nastavi na tiskalniku. Ključ pustite prazen, če ima BamBuddy preverjanje pristnosti izklopljeno; sicer ustvarite ključ z dovoljenji za branje tiskalnikov, branje filamentov in posodabljanje inventarja."
+            "value" : "BamBuddy usklajuje vaš tiskalnik Bambu in Spoolman. SpoolKid mu sporoči, kateri kolut gre v katero režo AMS, BamBuddy pa režo nastavi na tiskalniku. Ključ pustite prazen, če ima BamBuddy preverjanje pristnosti izklopljeno; sicer ustvarite ključ z dovoljenji za branje tiskalnikov, branje filamentov, branje inventarja in posodabljanje inventarja."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy 让 Bambu 打印机与 Spoolman 保持同步。SpoolKid 告诉它哪个料盘装入哪个 AMS 槽位，BamBuddy 会在打印机上设置该槽位。如果 BamBuddy 关闭了身份验证，请将密钥留空；否则请创建具有“读取打印机”“读取耗材”和“更新库存”权限的密钥。"
+            "value" : "BamBuddy 让 Bambu 打印机与 Spoolman 保持同步。SpoolKid 告诉它哪个料盘装入哪个 AMS 槽位，BamBuddy 会在打印机上设置该槽位。如果 BamBuddy 关闭了身份验证，请将密钥留空；否则请创建具有“读取打印机”“读取耗材”“读取库存”和“更新库存”权限的密钥。"
           }
         }
       }
@@ -6117,31 +6117,48 @@
         }
       }
     },
-    "BamBuddy uses Spoolman at %@, and SpoolKid uses %@. They must be the same server, or Mount puts the wrong spool in the slot." : {
-      "comment" : "Warning when BamBuddy's Spoolman address differs from SpoolKid's. First %@ is BamBuddy's Spoolman address, second SpoolKid's.",
+    "BamBuddy's Spoolman does not have this spool. BamBuddy and SpoolKid must use the same Spoolman server." : {
+      "comment" : "Reason a Mount was refused: the spool id means another spool, or none, in the Spoolman BamBuddy uses.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy verwendet Spoolman unter %1$@, SpoolKid unter %2$@. Es muss derselbe Server sein, sonst setzt das Einsetzen die falsche Spule ins Fach."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "BamBuddy uses Spoolman at %1$@, and SpoolKid uses %2$@. They must be the same server, or Mount puts the wrong spool in the slot."
+            "value" : "Der Spoolman von BamBuddy hat diese Spule nicht. BamBuddy und SpoolKid müssen denselben Spoolman-Server verwenden."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy uporablja Spoolman na %1$@, SpoolKid pa na %2$@. Biti morata isti strežnik, sicer vstavljanje v režo postavi napačen kolut."
+            "value" : "Spoolman, ki ga uporablja BamBuddy, tega koluta nima. BamBuddy in SpoolKid morata uporabljati isti strežnik Spoolman."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BamBuddy 使用位于 %1$@ 的 Spoolman，而 SpoolKid 使用 %2$@。两者必须是同一台服务器，否则装入时会把错误的料盘放进槽位。"
+            "value" : "BamBuddy 使用的 Spoolman 中没有这个料盘。BamBuddy 和 SpoolKid 必须使用同一台 Spoolman 服务器。"
+          }
+        }
+      }
+    },
+    "BamBuddy's Spoolman is not the one SpoolKid uses: it does not have SpoolKid's spool %lld. Point both at the same Spoolman server, or Mount puts the wrong spool in the slot." : {
+      "comment" : "Warning when BamBuddy's Spoolman is not SpoolKid's, found by looking up one of SpoolKid's spools through BamBuddy. %lld is that spool's id.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Spoolman von BamBuddy ist nicht der von SpoolKid: Er hat die Spule %lld von SpoolKid nicht. Richte beide auf denselben Spoolman-Server aus, sonst setzt das Einsetzen die falsche Spule ins Fach."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spoolman, ki ga uporablja BamBuddy, ni tisti, ki ga uporablja SpoolKid: nima koluta %lld iz SpoolKida. Oba usmerite na isti strežnik Spoolman, sicer vstavljanje v režo postavi napačen kolut."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 使用的 Spoolman 不是 SpoolKid 使用的那个：其中没有 SpoolKid 的料盘 %lld。请让两者使用同一台 Spoolman 服务器，否则装入时会把错误的料盘放进槽位。"
           }
         }
       }
@@ -6549,25 +6566,25 @@
         }
       }
     },
-    "Removing BamBuddy hides the Printer tab and stops Mount. Slot locations and their tags stay." : {
+    "Removing BamBuddy hides the Printer tab and stops Mount. Slot tags stay, and work again once BamBuddy is back." : {
       "comment" : "Footer under the Remove BamBuddy button.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du BamBuddy entfernst, wird der Tab „Drucker“ ausgeblendet und das Einsetzen beendet. Fach-Standorte und ihre Tags bleiben erhalten."
+            "value" : "Wenn du BamBuddy entfernst, wird der Tab „Drucker“ ausgeblendet und das Einsetzen beendet. Fach-Tags bleiben erhalten und funktionieren wieder, sobald BamBuddy zurück ist."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Če odstranite BamBuddy, se zavihek Tiskalnik skrije in vstavljanje ustavi. Lokacije rež in njihove nalepke ostanejo."
+            "value" : "Če odstranite BamBuddy, se zavihek Tiskalnik skrije in vstavljanje ustavi. Oznake rež ostanejo in znova delujejo, ko je BamBuddy spet nastavljen."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "移除 BamBuddy 后，“打印机”标签页将隐藏，装入功能停止。槽位位置及其标签会保留。"
+            "value" : "移除 BamBuddy 后，“打印机”标签页将隐藏，装入功能停止。槽位标签会保留，重新设置 BamBuddy 后即可再次使用。"
           }
         }
       }

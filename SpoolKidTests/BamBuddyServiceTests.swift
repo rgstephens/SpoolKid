@@ -277,3 +277,76 @@ struct BamBuddyServiceTests {
         #expect(BamBuddyService.shows(tray, material: material, colorHex: colorHex) == matches)
     }
 }
+
+/// BamBuddy and SpoolKid must read one Spoolman. Compared by looking up a
+/// spool through BamBuddy, since one server answers to several addresses.
+@MainActor
+struct BamBuddySpoolmanMatchTests {
+    private static let stamp = "2025-03-14T09:26:53.589793Z"
+    private static let registered = FlexibleDateParser.date(from: stamp)!
+    private let route = "GET /api/v1/spoolman/inventory/spools/12"
+
+    private func service(_ fake: FakeBamBuddy) -> BamBuddyService {
+        let defaults = UserDefaults(suiteName: UUID().uuidString)!
+        defaults.set("http://bambuddy.invalid:8000", forKey: AppConfig.bamBuddyURLKey)
+        return BamBuddyService(defaults: defaults, send: fake.send, readAPIKey: { nil }, writeAPIKey: { _ in },
+                               pause: { _ in }, readBackAttempts: 1)
+    }
+
+    private func spool(createdAt: String) -> FakeBamBuddy.Reply {
+        FakeBamBuddy.json(#"{"id": 12, "material": "PLA", "created_at": "\#(createdAt)"}"#)
+    }
+
+    @Test func theSameSpoolMeansTheSameSpoolman() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, spool(createdAt: Self.stamp))
+        #expect(await service(fake).spoolmanMatch(spoolId: 12, registered: Self.registered) == .same)
+    }
+
+    @Test func anotherSpoolUnderTheIdMeansAnotherSpoolman() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, spool(createdAt: "2025-03-14T09:26:54.589793Z"))
+        #expect(await service(fake).spoolmanMatch(spoolId: 12, registered: Self.registered) == .different)
+    }
+
+    @Test func aMissingSpoolMeansAnotherSpoolman() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, FakeBamBuddy.json(#"{"detail": "Spool not found"}"#, status: 404))
+        #expect(await service(fake).spoolmanMatch(spoolId: 12, registered: Self.registered) == .different)
+    }
+
+    @Test func noAnswerOrNoDateIsNotAMismatch() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, FakeBamBuddy.json(#"{"detail": "Missing permission"}"#, status: 403))
+        #expect(await service(fake).spoolmanMatch(spoolId: 12, registered: Self.registered) == .unknown)
+
+        let undated = FakeBamBuddy()
+        undated.on(route, FakeBamBuddy.json(#"{"id": 12, "created_at": null}"#))
+        #expect(await service(undated).spoolmanMatch(spoolId: 12, registered: Self.registered) == .unknown)
+
+        let unasked = FakeBamBuddy()
+        #expect(await service(unasked).spoolmanMatch(spoolId: 12, registered: nil) == .unknown)
+        #expect(unasked.requests.isEmpty)
+    }
+
+    @Test func mountRefusesASpoolBamBuddysSpoolmanDoesNotHave() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, FakeBamBuddy.json(#"{"detail": "Spool not found"}"#, status: 404))
+        fake.on("POST /api/v1/spoolman/inventory/slot-assignments", FakeBamBuddy.json("{}"))
+        let outcome = await service(fake).mount(
+            spoolId: 12, registered: Self.registered, at: BambuSlot(printerId: 3, amsId: 0, trayId: 0),
+            expectedMaterial: "PLA", expectedColorHex: nil)
+        #expect(outcome == .failed(BamBuddyService.differentSpoolmanReason))
+        #expect(fake.requests(to: "POST /api/v1/spoolman/inventory/slot-assignments").isEmpty)
+    }
+
+    @Test func mountGoesAheadWhenTheSpoolmanMatches() async {
+        let fake = FakeBamBuddy()
+        fake.on(route, spool(createdAt: Self.stamp))
+        fake.on("POST /api/v1/spoolman/inventory/slot-assignments", FakeBamBuddy.json("{}"))
+        _ = await service(fake).mount(
+            spoolId: 12, registered: Self.registered, at: BambuSlot(printerId: 3, amsId: 0, trayId: 0),
+            expectedMaterial: "PLA", expectedColorHex: nil)
+        #expect(fake.requests(to: "POST /api/v1/spoolman/inventory/slot-assignments").count == 1)
+    }
+}

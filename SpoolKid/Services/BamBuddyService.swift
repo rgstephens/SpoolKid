@@ -40,6 +40,18 @@ enum BamBuddyMountOutcome: Equatable {
     case failed(String)
 }
 
+/// Whether BamBuddy reads the same Spoolman as SpoolKid. Compared by data,
+/// not address: one server is often reached by several addresses (a Docker
+/// name, a LAN address, a host name), and two servers can share a host name.
+enum SpoolmanMatch: Equatable {
+    case same
+    /// BamBuddy's Spoolman lacks the spool, or has another spool under its id.
+    case different
+    /// Not checked: no date to compare, or BamBuddy did not answer (a key
+    /// without the inventory read permission, say).
+    case unknown
+}
+
 @MainActor
 final class BamBuddyService: ObservableObject {
     static let shared = BamBuddyService()
@@ -200,11 +212,38 @@ final class BamBuddyService: ObservableObject {
         }
     }
 
+    // MARK: - Same Spoolman
+
+    /// Looks up spool `spoolId` in BamBuddy's Spoolman and compares when it
+    /// was registered with `registered`, SpoolKid's own reading. Spoolman
+    /// stamps that on creation, so a spool id and its registration time
+    /// identify one Spoolman database however its server is addressed.
+    func spoolmanMatch(spoolId: Int, registered: Date?) async -> SpoolmanMatch {
+        guard let registered else { return .unknown }
+        do {
+            guard let theirs = try await client().spoolmanSpoolRegistered(id: spoolId) else { return .unknown }
+            return abs(theirs.timeIntervalSince(registered)) < 0.001 ? .same : .different
+        } catch BamBuddyError.http(status: 404, _) {
+            return .different
+        } catch {
+            logger.info("Spoolman comparison skipped: \(error.localizedDescription, privacy: .public)")
+            return .unknown
+        }
+    }
+
     // MARK: - Mount
 
     /// Puts `spoolId` (a Spoolman spool id) into `slot`, then reads the slot
     /// back until it shows the spool's material — and colour, when known.
-    func mount(spoolId: Int, at slot: BambuSlot, expectedMaterial: String?, expectedColorHex: String?) async -> BamBuddyMountOutcome {
+    /// With `registered`, first checks that BamBuddy's Spoolman has this very
+    /// spool, and refuses when it has another one under the id.
+    func mount(
+        spoolId: Int, registered: Date? = nil, at slot: BambuSlot,
+        expectedMaterial: String?, expectedColorHex: String?
+    ) async -> BamBuddyMountOutcome {
+        if await spoolmanMatch(spoolId: spoolId, registered: registered) == .different {
+            return .failed(Self.differentSpoolmanReason)
+        }
         let client = client()
         do {
             try await client.assign(spoolmanSpoolId: spoolId, to: slot)
@@ -224,6 +263,10 @@ final class BamBuddyService: ObservableObject {
             }
         }
         return .savedNotConfirmed
+    }
+
+    static var differentSpoolmanReason: String {
+        String(localized: "BamBuddy's Spoolman does not have this spool. BamBuddy and SpoolKid must use the same Spoolman server.", comment: "Reason a Mount was refused: the spool id means another spool, or none, in the Spoolman BamBuddy uses.")
     }
 
     /// The printer writes its own material names ("PLA" for "PLA+", "PETG"

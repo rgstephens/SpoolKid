@@ -57,3 +57,4 @@ Branch: `feat/bambuddy-mount`. Issue: https://github.com/rgstephens/SpoolKid/iss
 - [x] Full suite: only failures are the same ones on main (stale sign-in catalog entry; 10 UI tests checked on main)
 - [x] E2E: Printer tab → Mount a Spool… → spool 1 into AMS 1 · Slot 2; fake BamBuddy got `{ams_id 0, tray_id 1, spoolman_spool_id 1, move true}`, read-back confirmed, Spoolman location still "Shelf"
 - [x] Polish: a session opened on a slot is titled "Mount Spools" and its card reads "Printer Slot" (2 strings translated)
+- [x] Same-Spoolman check by data, not address (owner, 9 Dec 2026: several addresses reach one Spoolman). Settings looks up the oldest dated spool through BamBuddy (`GET /spoolman/inventory/spools/{id}`, `created_at` = Spoolman `registered`) and warns only on a 404 or a different timestamp; Mount does the same for the spool it mounts and refuses on a mismatch. No answer (e.g. key lacks inventory read) is not a mismatch.

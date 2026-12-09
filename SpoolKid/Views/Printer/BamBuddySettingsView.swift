@@ -18,10 +18,10 @@ import SwiftUI
 struct BamBuddySettingsView: View {
     @ObservedObject private var bamBuddy = BamBuddyService.shared
     @AppStorage(AppConfig.bamBuddyURLKey) private var address = ""
-    @AppStorage(AppConfig.spoolmanUrlKey) private var spoolKidSpoolmanURL = ""
     @EnvironmentObject private var store: SpoolDataStore
     @State private var draftAddress = ""
     @State private var draftKey = ""
+    @State private var spoolmanCheck: SpoolmanMatch = .unknown
 
     var body: some View {
         Form {
@@ -46,7 +46,7 @@ struct BamBuddySettingsView: View {
                 .disabled(!ServerAddress.isUsable(draftAddress) || bamBuddy.connection == .connecting)
                 .accessibilityIdentifier("bambuddy.connect")
             } footer: {
-                Text("BamBuddy keeps your Bambu printer and Spoolman in step. SpoolKid tells it which spool goes into which AMS slot, and BamBuddy sets up the slot on the printer. Leave the key empty if BamBuddy has authentication off; otherwise create a key with the printers read, filaments read and inventory update permissions.", comment: "Footer of the BamBuddy connection section.")
+                Text("BamBuddy keeps your Bambu printer and Spoolman in step. SpoolKid tells it which spool goes into which AMS slot, and BamBuddy sets up the slot on the printer. Leave the key empty if BamBuddy has authentication off; otherwise create a key with the printers read, filaments read, inventory read and inventory update permissions.", comment: "Footer of the BamBuddy connection section.")
             }
 
             switch bamBuddy.connection {
@@ -92,6 +92,13 @@ struct BamBuddySettingsView: View {
                             Text(verbatim: "BamBuddy")
                         }
                     }
+                    if let spoolman = bamBuddy.spoolmanURL, !spoolman.isEmpty {
+                        LabeledContent {
+                            Text(verbatim: spoolman)
+                        } label: {
+                            Text(verbatim: "Spoolman")
+                        }
+                    }
                 }
 
                 if let warning = spoolmanMismatch {
@@ -111,23 +118,34 @@ struct BamBuddySettingsView: View {
                         Text("Remove BamBuddy", comment: "Button that forgets BamBuddy's address, key and printer.")
                     }
                 } footer: {
-                    Text("Removing BamBuddy hides the Printer tab and stops Mount. Slot locations and their tags stay.", comment: "Footer under the Remove BamBuddy button.")
+                    Text("Removing BamBuddy hides the Printer tab and stops Mount. Slot tags stay, and work again once BamBuddy is back.", comment: "Footer under the Remove BamBuddy button.")
                 }
             }
         }
         .navigationTitle(Text(verbatim: "BamBuddy"))
         .onAppear { draftAddress = address }
+        .task(id: comparisonSpool.map { "\(bamBuddy.connection == .online)-\($0.id)" }) {
+            spoolmanCheck = .unknown
+            guard bamBuddy.connection == .online, let spool = comparisonSpool else { return }
+            spoolmanCheck = await bamBuddy.spoolmanMatch(spoolId: spool.id, registered: spool.registered)
+        }
+    }
+
+    /// A spool to look up in BamBuddy's Spoolman: the oldest one Spoolman
+    /// dated, which is the least likely to be deleted under the check.
+    private var comparisonSpool: Spool? {
+        guard store.capabilities.kind == .spoolman else { return nil }
+        return store.spools.filter { $0.registered != nil }.min { $0.id < $1.id }
     }
 
     /// BamBuddy must use the Spoolman SpoolKid uses, or the spool ids mean
-    /// different spools. Addresses can differ for one server (a Docker name
-    /// against a LAN address), so this warns and does not block.
+    /// different spools. Checked by looking up one of SpoolKid's spools in
+    /// BamBuddy, not by comparing addresses: one server often has several.
     private var spoolmanMismatch: String? {
         guard store.capabilities.kind == .spoolman else {
             return String(localized: "Mount needs Spoolman as SpoolKid's library, because BamBuddy assigns Spoolman spools.", comment: "Warning in BamBuddy settings when SpoolKid's library is not Spoolman.")
         }
-        guard let theirs = bamBuddy.spoolmanURL, !theirs.isEmpty, !spoolKidSpoolmanURL.isEmpty,
-              ServerAddress.identity(of: theirs) != ServerAddress.identity(of: spoolKidSpoolmanURL) else { return nil }
-        return String(localized: "BamBuddy uses Spoolman at \(theirs), and SpoolKid uses \(spoolKidSpoolmanURL). They must be the same server, or Mount puts the wrong spool in the slot.", comment: "Warning when BamBuddy's Spoolman address differs from SpoolKid's. First %@ is BamBuddy's Spoolman address, second SpoolKid's.")
+        guard spoolmanCheck == .different, let spool = comparisonSpool else { return nil }
+        return String(localized: "BamBuddy's Spoolman is not the one SpoolKid uses: it does not have SpoolKid's spool \(spool.id). Point both at the same Spoolman server, or Mount puts the wrong spool in the slot.", comment: "Warning when BamBuddy's Spoolman is not SpoolKid's, found by looking up one of SpoolKid's spools through BamBuddy. %lld is that spool's id.")
     }
 }
