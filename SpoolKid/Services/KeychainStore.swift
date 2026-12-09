@@ -33,6 +33,8 @@ nonisolated enum KeychainStore {
     static let spoolmanOIDCTokensAccount = "spoolman_oidc_tokens"
     /// `PrinterCredentials` as JSON: the Moonraker tokens or API key.
     static let printerCredentialsAccount = "printer_credentials"
+    /// BamBuddy's API key ("bb_…"). Stored data — do not change the value.
+    static let bamBuddyAPIKeyAccount = "bambuddy_api_key"
 
     /// The accounts THIS APP stores, for "Reset All Data" — which clears the
     /// `UserDefaults` persistent domain and, until 2026-08-25, left the
@@ -41,7 +43,7 @@ nonisolated enum KeychainStore {
     /// added two more.
     static let spoolKidAccounts = [
         filaManAPIKeyAccount, spoolmanPasswordAccount, spoolmanTokenAccount, spoolmanOIDCTokensAccount,
-        printerCredentialsAccount
+        printerCredentialsAccount, bamBuddyAPIKeyAccount
     ]
 
     /// Reads a secret, moving it out of `UserDefaults` the first time it is

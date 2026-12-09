@@ -82,6 +82,9 @@ struct ContentView: View {
     @StateObject private var printerService = PrinterService()
     /// Whether the Printer tab is shown follows the stored address.
     @AppStorage(AppConfig.printerAddressKey) private var printerAddress = ""
+    /// Snapmaker U1 or BamBuddy: which one the Printer tab shows (issue #1).
+    @AppStorage(AppConfig.printerKindKey) private var printerKindRaw = PrinterKind.snapmakerU1.rawValue
+    @AppStorage(AppConfig.bamBuddyURLKey) private var bamBuddyAddress = ""
     /// Whether the filament server can be reached right now.
     @StateObject private var serverLinkMonitor: ServerLinkMonitor
     @AppStorage(AppConfig.spoolmanUrlKey) private var spoolmanUrl: String = ""
@@ -172,9 +175,12 @@ struct ContentView: View {
     /// The readers on hand: the device's NFC and the set-up printer's toolhead
     /// readers. Without a service (at launch) the printer is not yet usable.
     nonisolated static func readerAvailability(
-        deviceReadsNFC: Bool, address: String, plugin: PrinterTagPlugin?, isOnline: Bool
+        deviceReadsNFC: Bool, address: String, plugin: PrinterTagPlugin?, isOnline: Bool,
+        kind: PrinterKind = .snapmakerU1
     ) -> ReaderAvailability {
-        let configured = PrinterService.isConfigured(address: address)
+        // Bambu printers' RFID readers are not reachable through BamBuddy.
+        let configured = kind == .snapmakerU1
+            && PrinterService.isConfigured(address: address)
             && PrinterProfile.snapmakerU1.hasToolheadTagReaders
         return ReaderAvailability(
             deviceReadsNFC: deviceReadsNFC,
@@ -185,7 +191,22 @@ struct ContentView: View {
     private var readers: ReaderAvailability {
         Self.readerAvailability(
             deviceReadsNFC: DeviceNFC.current, address: printerAddress,
-            plugin: printerService.tagPlugin, isOnline: printerService.connection == .online)
+            plugin: printerService.tagPlugin, isOnline: printerService.connection == .online,
+            kind: printerKind)
+    }
+
+    private var printerKind: PrinterKind { PrinterKind(rawValue: printerKindRaw) ?? .snapmakerU1 }
+
+    /// Whether the Printer tab has something to show: the chosen kind is set up.
+    nonisolated static func printerConfigured(kind: PrinterKind, u1Address: String, bamBuddyAddress: String) -> Bool {
+        switch kind {
+        case .snapmakerU1: PrinterService.isConfigured(address: u1Address)
+        case .bambuddy: BamBuddyService.isConfigured(address: bamBuddyAddress)
+        }
+    }
+
+    private var isPrinterConfigured: Bool {
+        Self.printerConfigured(kind: printerKind, u1Address: printerAddress, bamBuddyAddress: bamBuddyAddress)
     }
 
     /// Whether the stored backend differs from the one now running.
@@ -309,12 +330,14 @@ struct ContentView: View {
         _welcomeCoverGone = State(initialValue: UserDefaults.standard.bool(forKey: AppConfig.hasCompletedWelcomeKey))
         _selectedTab = State(initialValue: Self.startTab(
             uiStartOnSpoolman: shouldStartOnSpoolman, restored: restoredTab, saved: savedTab,
-            printerConfigured: PrinterService.isConfigured(
-                address: UserDefaults.standard.string(forKey: AppConfig.printerAddressKey) ?? ""),
+            printerConfigured: Self.printerConfigured(
+                kind: PrinterKind.stored(),
+                u1Address: UserDefaults.standard.string(forKey: AppConfig.printerAddressKey) ?? "",
+                bamBuddyAddress: UserDefaults.standard.string(forKey: AppConfig.bamBuddyURLKey) ?? ""),
             tagsVisible: Self.readerAvailability(
                 deviceReadsNFC: DeviceNFC.current,
                 address: UserDefaults.standard.string(forKey: AppConfig.printerAddressKey) ?? "",
-                plugin: nil, isOnline: false).showsTagsTab
+                plugin: nil, isOnline: false, kind: PrinterKind.stored()).showsTagsTab
         ))
 
         let service = SpoolmanService()
@@ -400,11 +423,16 @@ struct ContentView: View {
 
             // Hidden until a printer is set up (in Settings or the welcome
             // guide): without one the tab had nothing to show.
-            if PrinterService.isConfigured(address: printerAddress) {
+            if isPrinterConfigured {
                 Tab("Printer", systemImage: "printer", value: .printer) {
-                    PrinterTabView()
-                        .id("\(tipRefreshToken)-\(signedOutResetToken)")
-                        .reportsTabSafeArea(to: $tabRootInsets)
+                    Group {
+                        switch printerKind {
+                        case .snapmakerU1: PrinterTabView()
+                        case .bambuddy: BamBuddyTabView()
+                        }
+                    }
+                    .id("\(tipRefreshToken)-\(signedOutResetToken)")
+                    .reportsTabSafeArea(to: $tabRootInsets)
                 }
             }
 
@@ -440,8 +468,8 @@ struct ContentView: View {
         .onChange(of: selectedTab) { _, tab in
             UserDefaults.standard.set(tab.rawValue, forKey: AppConfig.lastSelectedTabKey)
         }
-        .onChange(of: printerAddress) { _, address in
-            if selectedTab == .printer, !PrinterService.isConfigured(address: address) { selectedTab = .home }
+        .onChange(of: isPrinterConfigured) { _, configured in
+            if selectedTab == .printer, !configured { selectedTab = .home }
         }
         .onChange(of: readers.showsTagsTab) { _, shown in
             if selectedTab == .tags, !shown { selectedTab = .spoolman }

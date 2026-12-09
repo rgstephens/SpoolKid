@@ -189,6 +189,8 @@ struct LocationDetailView: View {
             }
             .needsServer()
 
+            PrinterSlotSection(store: store, locationName: effectiveName)
+
             // The count is information and stays; the button needs a reader.
             if readers.deviceReadsNFC || (record?.tagUIDs.count ?? 0) > 0 {
             Section {
@@ -316,6 +318,11 @@ struct LocationDetailView: View {
                     store.errorMessage ?? String(localized: "The spool could not be moved.", comment: "Notice when assigning a spool to a location failed and the backend gave no reason."),
                     record: spool.listTitle
                 )
+            } else if case .set(let name) = location,
+                      let result = await SlotMount.mountIfSlot(spoolId: spool.id, locationName: name, store: store) {
+                if let problem = result.problem {
+                    store.postSaveNotice(problem, record: spool.listTitle)
+                }
             }
         }
     }

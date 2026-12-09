@@ -12,6 +12,35 @@
       "comment" : "Spool or filament ID number shown next to its name on its page. %lld is the ID.",
       "shouldTranslate" : false
     },
+    "%@ (now %@)" : {
+      "comment" : "Printer slot picker choice already taken by another location. First %@ is the slot name, second that location's name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (jetzt %2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (now %2$@)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (zdaj %2$@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（当前为 %2$@）"
+          }
+        }
+      }
+    },
     "%@ — %@ on the scale" : {
       "comment" : "Date and gross weight of a spool's last weighing. First %@ is a date and time, second %@ the weight such as 1238 g.",
       "localizations" : {
@@ -5684,6 +5713,991 @@
     "%u" : {
       "comment" : "Bluetooth Scale explorer (Help Improve SpoolKid). The live raw number the scale reports; never translated.",
       "shouldTranslate" : false
+    },
+    "AMS %lld · Slot %lld" : {
+      "comment" : "Name of a Bambu AMS filament slot. First %lld is the AMS unit number, second the slot number in it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS %1$lld · Fach %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "AMS %1$lld · Slot %2$lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS %1$lld · reža %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS %1$lld · 槽位 %2$lld"
+          }
+        }
+      }
+    },
+    "AMS 3H · Slot %lld" : {
+      "comment" : "Name of a filament slot in a Bambu AMS 3H. %lld is the slot number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS 3H · Fach %lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS 3H · reža %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS 3H · 槽位 %lld"
+          }
+        }
+      }
+    },
+    "AMS HT %lld" : {
+      "comment" : "Name of a Bambu AMS HT unit's single filament slot. %lld is the unit number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS HT %lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS HT %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS HT %lld"
+          }
+        }
+      }
+    },
+    "API key (optional)" : {
+      "comment" : "Placeholder of the BamBuddy API key field.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel (optional)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ključ API (neobvezno)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥（可选）"
+          }
+        }
+      }
+    },
+    "API key (saved)" : {
+      "comment" : "Placeholder of the BamBuddy API key field when a key is already stored.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel (gespeichert)"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ključ API (shranjen)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥（已保存）"
+          }
+        }
+      }
+    },
+    "BamBuddy %@ is too old. SpoolKid needs %@ or later." : {
+      "comment" : "Error when the BamBuddy server is older than SpoolKid supports. First %@ is its version, second the minimum.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy %1$@ ist zu alt. SpoolKid benötigt %2$@ oder neuer."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "BamBuddy %1$@ is too old. SpoolKid needs %2$@ or later."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy %1$@ je prestar. SpoolKid potrebuje %2$@ ali novejšo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy %1$@ 版本过旧。SpoolKid 需要 %2$@ 或更高版本。"
+          }
+        }
+      }
+    },
+    "BamBuddy answered %lld." : {
+      "comment" : "Error when BamBuddy answered with an HTTP error and no message. %lld is the HTTP status code.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat mit %lld geantwortet."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je odgovoril s %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 返回 %lld。"
+          }
+        }
+      }
+    },
+    "BamBuddy answered %lld: %@" : {
+      "comment" : "Error with BamBuddy's own message. %lld is the HTTP status code, %@ BamBuddy's message.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat mit %1$lld geantwortet: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "BamBuddy answered %1$lld: %2$@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je odgovoril s %1$lld: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 返回 %1$lld：%2$@"
+          }
+        }
+      }
+    },
+    "BamBuddy cannot reach its Spoolman server right now." : {
+      "comment" : "Error when BamBuddy is in Spoolman mode but its Spoolman is unreachable.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy erreicht seinen Spoolman-Server gerade nicht."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy trenutno ne doseže svojega strežnika Spoolman."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 目前无法连接其 Spoolman 服务器。"
+          }
+        }
+      }
+    },
+    "BamBuddy could not be reached: %@" : {
+      "comment" : "Error when the BamBuddy server did not answer. %@ is the system's reason.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy ist nicht erreichbar: %@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy ni dosegljiv: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接 BamBuddy：%@"
+          }
+        }
+      }
+    },
+    "BamBuddy did not mount it." : {
+      "comment" : "Status after BamBuddy refused to mount a spool.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat sie nicht eingesetzt."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy ga ni vstavil."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 未装入。"
+          }
+        }
+      }
+    },
+    "BamBuddy has no printers yet. Add your printer in BamBuddy first." : {
+      "comment" : "Error when BamBuddy lists no printers.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat noch keine Drucker. Füge deinen Drucker zuerst in BamBuddy hinzu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy še nima tiskalnikov. Najprej dodajte tiskalnik v BamBuddy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 中还没有打印机。请先在 BamBuddy 中添加打印机。"
+          }
+        }
+      }
+    },
+    "BamBuddy keeps your Bambu printer and Spoolman in step. SpoolKid tells it which spool goes into which AMS slot, and BamBuddy sets up the slot on the printer. Leave the key empty if BamBuddy has authentication off; otherwise create a key with the printers read, filaments read and inventory update permissions." : {
+      "comment" : "Footer of the BamBuddy connection section.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hält deinen Bambu-Drucker und Spoolman im Gleichklang. SpoolKid teilt BamBuddy mit, welche Spule in welches AMS-Fach kommt, und BamBuddy richtet das Fach am Drucker ein. Lass den Schlüssel leer, wenn die Anmeldung in BamBuddy ausgeschaltet ist; sonst erstelle einen Schlüssel mit den Berechtigungen „Drucker lesen“, „Filamente lesen“ und „Inventar aktualisieren“."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy usklajuje vaš tiskalnik Bambu in Spoolman. SpoolKid mu sporoči, kateri kolut gre v katero režo AMS, BamBuddy pa režo nastavi na tiskalniku. Ključ pustite prazen, če ima BamBuddy preverjanje pristnosti izklopljeno; sicer ustvarite ključ z dovoljenji za branje tiskalnikov, branje filamentov in posodabljanje inventarja."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 让 Bambu 打印机与 Spoolman 保持同步。SpoolKid 告诉它哪个料盘装入哪个 AMS 槽位，BamBuddy 会在打印机上设置该槽位。如果 BamBuddy 关闭了身份验证，请将密钥留空；否则请创建具有“读取打印机”“读取耗材”和“更新库存”权限的密钥。"
+          }
+        }
+      }
+    },
+    "BamBuddy refused the API key. Check the key and its permissions." : {
+      "comment" : "Error when BamBuddy answered 401 or 403.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat den API-Schlüssel abgelehnt. Prüfe den Schlüssel und seine Berechtigungen."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je zavrnil ključ API. Preverite ključ in njegova dovoljenja."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 拒绝了该 API 密钥。请检查密钥及其权限。"
+          }
+        }
+      }
+    },
+    "BamBuddy saved the spool in %@, but the printer has not confirmed it yet. Check the slot on the printer." : {
+      "comment" : "Notice after mounting a spool when the printer did not report the new filament in time. %@ is the slot name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat die Spule in %@ gespeichert, aber der Drucker hat es noch nicht bestätigt. Prüfe das Fach am Drucker."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je shranil kolut v %@, vendar ga tiskalnik še ni potrdil. Preverite režo na tiskalniku."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 已将料盘保存到 %@，但打印机尚未确认。请在打印机上检查该槽位。"
+          }
+        }
+      }
+    },
+    "BamBuddy saved the spool in %@, but the printer is offline. BamBuddy sets up the slot when the printer reconnects." : {
+      "comment" : "Notice after mounting a spool while the printer was not connected to BamBuddy. %@ is the slot name, like AMS 1 · Slot 2.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat die Spule in %@ gespeichert, aber der Drucker ist offline. BamBuddy richtet das Fach ein, sobald der Drucker wieder verbunden ist."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je shranil kolut v %@, vendar tiskalnik ni povezan. BamBuddy bo režo nastavil, ko se tiskalnik znova poveže."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 已将料盘保存到 %@，但打印机离线。打印机重新连接后，BamBuddy 会设置该槽位。"
+          }
+        }
+      }
+    },
+    "BamBuddy sent an answer SpoolKid does not understand. Is it version %@ or later?" : {
+      "comment" : "Error when BamBuddy's answer could not be decoded. %@ is the minimum BamBuddy version.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy hat eine Antwort gesendet, die SpoolKid nicht versteht. Ist es Version %@ oder neuer?"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy je poslal odgovor, ki ga SpoolKid ne razume. Ali je različica %@ ali novejša?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 返回了 SpoolKid 无法识别的应答。它是 %@ 或更高版本吗？"
+          }
+        }
+      }
+    },
+    "BamBuddy uses Spoolman at %@, and SpoolKid uses %@. They must be the same server, or Mount puts the wrong spool in the slot." : {
+      "comment" : "Warning when BamBuddy's Spoolman address differs from SpoolKid's. First %@ is BamBuddy's Spoolman address, second SpoolKid's.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy verwendet Spoolman unter %1$@, SpoolKid unter %2$@. Es muss derselbe Server sein, sonst setzt das Einsetzen die falsche Spule ins Fach."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "BamBuddy uses Spoolman at %1$@, and SpoolKid uses %2$@. They must be the same server, or Mount puts the wrong spool in the slot."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy uporablja Spoolman na %1$@, SpoolKid pa na %2$@. Biti morata isti strežnik, sicer vstavljanje v režo postavi napačen kolut."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 使用位于 %1$@ 的 Spoolman，而 SpoolKid 使用 %2$@。两者必须是同一台服务器，否则装入时会把错误的料盘放进槽位。"
+          }
+        }
+      }
+    },
+    "Choose a printer in BamBuddy settings." : {
+      "comment" : "Bambu Printer tab row when BamBuddy has several printers and none is chosen.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle in den BamBuddy-Einstellungen einen Drucker."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izberite tiskalnik v nastavitvah BamBuddy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在 BamBuddy 设置中选择打印机。"
+          }
+        }
+      }
+    },
+    "Connect BamBuddy to see your Bambu printer's AMS slots in the Printer tab and mount spools by scanning a spool and then a slot's location tag." : {
+      "comment" : "Settings footer for the BamBuddy printer type.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde BamBuddy, um die AMS-Fächer deines Bambu-Druckers im Tab „Drucker“ zu sehen und Spulen einzusetzen, indem du erst eine Spule und dann den Standort-Tag eines Fachs scannst."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povežite BamBuddy, da v zavihku Tiskalnik vidite reže AMS svojega tiskalnika Bambu in vstavite kolute tako, da skenirate kolut in nato nalepko lokacije reže."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接 BamBuddy 后，可在“打印机”标签页查看 Bambu 打印机的 AMS 槽位；先扫描料盘，再扫描槽位的位置标签，即可装入料盘。"
+          }
+        }
+      }
+    },
+    "Create Location" : {
+      "comment" : "Button on a Bambu printer slot row that creates a location standing for the slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort erstellen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustvari lokacijo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建位置"
+          }
+        }
+      }
+    },
+    "External %lld" : {
+      "comment" : "Name of one of a Bambu printer's external spool holders when it has more than one. %lld is the holder number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern %lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zunanje %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外部 %lld"
+          }
+        }
+      }
+    },
+    "Mount needs Spoolman as SpoolKid's library, because BamBuddy assigns Spoolman spools." : {
+      "comment" : "Warning in BamBuddy settings when SpoolKid's library is not Spoolman.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Einsetzen muss Spoolman die Bibliothek von SpoolKid sein, denn BamBuddy weist Spoolman-Spulen zu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za vstavljanje mora biti Spoolman knjižnica aplikacije SpoolKid, ker BamBuddy dodeljuje kolute iz Spoolmana."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装入功能需要以 Spoolman 作为 SpoolKid 的耗材库，因为 BamBuddy 分配的是 Spoolman 料盘。"
+          }
+        }
+      }
+    },
+    "Mounted in %@. The printer confirmed it." : {
+      "comment" : "Status after BamBuddy mounted a spool and the printer confirmed it. %@ is the slot name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@ eingesetzt. Der Drucker hat es bestätigt."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vstavljeno v %@. Tiskalnik je potrdil."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已装入 %@，打印机已确认。"
+          }
+        }
+      }
+    },
+    "Mounting %@ in %@…" : {
+      "comment" : "Status while BamBuddy mounts a spool in a printer slot. First %@ is the spool name, second the slot name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wird in %2$@ eingesetzt…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mounting %1$@ in %2$@…"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vstavljam %1$@ v %2$@ …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在将 %1$@ 装入 %2$@…"
+          }
+        }
+      }
+    },
+    "Moved to %@, but BamBuddy did not mount it: %@" : {
+      "comment" : "Notice when the spool's location was set but BamBuddy refused the slot assignment. First %@ is the location, second BamBuddy's reason.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach %1$@ verschoben, aber BamBuddy hat sie nicht eingesetzt: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Moved to %1$@, but BamBuddy did not mount it: %2$@"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premaknjeno v %1$@, vendar ga BamBuddy ni vstavil: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移至 %1$@，但 BamBuddy 未装入：%2$@"
+          }
+        }
+      }
+    },
+    "Printer connected to BamBuddy" : {
+      "comment" : "Bambu Printer tab status when BamBuddy is connected to the printer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker mit BamBuddy verbunden"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiskalnik je povezan z BamBuddy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机已连接到 BamBuddy"
+          }
+        }
+      }
+    },
+    "Printer offline in BamBuddy" : {
+      "comment" : "Bambu Printer tab status when BamBuddy cannot reach the printer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker in BamBuddy offline"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiskalnik v BamBuddy ni povezan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机在 BamBuddy 中离线"
+          }
+        }
+      }
+    },
+    "Printer Settings" : {
+      "comment" : "Toolbar button in the Bambu Printer tab that opens BamBuddy settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckereinstellungen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavitve tiskalnika"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机设置"
+          }
+        }
+      }
+    },
+    "Printer Slot" : {
+      "comment" : "Section header on a location's page for mapping it to a Bambu printer slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckerfach"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reža tiskalnika"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机槽位"
+          }
+        }
+      }
+    },
+    "Printer Type" : {
+      "comment" : "Settings picker choosing between the Snapmaker U1 and BamBuddy (Bambu Lab) printer integrations.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckertyp"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrsta tiskalnika"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机类型"
+          }
+        }
+      }
+    },
+    "Remove BamBuddy" : {
+      "comment" : "Button that forgets BamBuddy's address, key and printer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy entfernen"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrani BamBuddy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 BamBuddy"
+          }
+        }
+      }
+    },
+    "Removing BamBuddy hides the Printer tab and stops Mount. Slot locations and their tags stay." : {
+      "comment" : "Footer under the Remove BamBuddy button.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du BamBuddy entfernst, wird der Tab „Drucker“ ausgeblendet und das Einsetzen beendet. Fach-Standorte und ihre Tags bleiben erhalten."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Če odstranite BamBuddy, se zavihek Tiskalnik skrije in vstavljanje ustavi. Lokacije rež in njihove nalepke ostanejo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 BamBuddy 后，“打印机”标签页将隐藏，装入功能停止。槽位位置及其标签会保留。"
+          }
+        }
+      }
+    },
+    "Saved in BamBuddy for %@; waiting for the printer." : {
+      "comment" : "Status after BamBuddy saved a mount the printer has not confirmed yet. %@ is the slot name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In BamBuddy für %@ gespeichert; warte auf den Drucker."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shranjeno v BamBuddy za %@; čakam na tiskalnik."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在 BamBuddy 中保存到 %@，正在等待打印机。"
+          }
+        }
+      }
+    },
+    "Scanning a spool and then this location's tag mounts the spool in the slot through BamBuddy." : {
+      "comment" : "Footer of the Printer Slot section on a location's page.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du eine Spule und dann den Tag dieses Standorts scannst, setzt BamBuddy die Spule in dieses Fach ein."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Če skenirate kolut in nato nalepko te lokacije, BamBuddy kolut vstavi v to režo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先扫描料盘，再扫描此位置的标签，BamBuddy 就会将料盘装入该槽位。"
+          }
+        }
+      }
+    },
+    "Slot" : {
+      "comment" : "Label of the picker on a location's page that makes the location stand for a Bambu printer slot.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fach"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reža"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "槽位"
+          }
+        }
+      }
+    },
+    "Slot %lld-%lld" : {
+      "comment" : "Fallback name of a Bambu filament slot of an unknown unit type. First %lld is the unit id, second the slot number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fach %1$lld-%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Slot %1$lld-%2$lld"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reža %1$lld-%2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "槽位 %1$lld-%2$lld"
+          }
+        }
+      }
+    },
+    "That address answered with a web page, not BamBuddy's API. Check the address and port." : {
+      "comment" : "Error when the BamBuddy address returned HTML instead of JSON.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Adresse hat mit einer Webseite geantwortet, nicht mit der API von BamBuddy. Prüfe Adresse und Port."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta naslov je odgovoril s spletno stranjo, ne z API-jem BamBuddy. Preverite naslov in vrata."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该地址返回的是网页，而不是 BamBuddy 的 API。请检查地址和端口。"
+          }
+        }
+      }
+    },
+    "The BamBuddy address is not valid." : {
+      "comment" : "Error when the BamBuddy server address cannot be used.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die BamBuddy-Adresse ist ungültig."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naslov BamBuddy ni veljaven."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy 地址无效。"
+          }
+        }
+      }
+    },
+    "The location could not be created." : {
+      "comment" : "Notice when creating a location for a printer slot failed and no reason is known.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Standort konnte nicht erstellt werden."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokacije ni bilo mogoče ustvariti."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建位置。"
+          }
+        }
+      }
+    },
+    "Turn on Spoolman in BamBuddy's settings. SpoolKid mounts Spoolman spools, and BamBuddy keeps them apart from its built-in inventory." : {
+      "comment" : "Error when BamBuddy is not in Spoolman mode.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte Spoolman in den Einstellungen von BamBuddy ein. SpoolKid setzt Spoolman-Spulen ein, und BamBuddy führt sie getrennt von seinem eingebauten Inventar."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavitvah BamBuddy vklopite Spoolman. SpoolKid vstavlja kolute iz Spoolmana, BamBuddy pa jih vodi ločeno od svojega vgrajenega inventarja."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在 BamBuddy 设置中开启 Spoolman。SpoolKid 装入的是 Spoolman 料盘，而 BamBuddy 会将其与内置库存分开管理。"
+          }
+        }
+      }
     },
     "°C" : {
       "shouldTranslate" : false

@@ -49,6 +49,9 @@ struct LocationAssignmentView: View {
     /// "Change" action. Mirrors `SpoolDataStore.seedBackendKindSelection`'s
     /// idempotency guard.
     @State private var didSeedLocation = false
+    /// The last Mount's progress or result, when the location is a Bambu
+    /// printer slot (issue #1). Nil for any other location.
+    @State private var mountStatus: String?
 
     var body: some View {
         VStack(spacing: 20) {
@@ -58,6 +61,15 @@ struct LocationAssignmentView: View {
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.horizontal)
                 .accessibilityIdentifier("assignment.status")
+
+            if let mountStatus {
+                Label(mountStatus, systemImage: "printer")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+                    .accessibilityIdentifier("assignment.mountStatus")
+            }
 
             slotCard(
                 title: LocalizedStringResource("Spool", comment: "Heading of the spool slot in the location assignment sheet."),
@@ -349,6 +361,7 @@ struct LocationAssignmentView: View {
             )
             if ok {
                 LocationAssignmentState.reduce(&state, .assignmentSucceeded)
+                await mount(assignment)
             } else {
                 LocationAssignmentState.reduce(&state, .assignmentFailed)
                 store.postSaveNotice(
@@ -356,6 +369,23 @@ struct LocationAssignmentView: View {
                     record: assignment.spoolLabel
                 )
             }
+        }
+    }
+
+    /// Mount, after the library move succeeded. The session moves on while
+    /// the printer is read back, so the next spool can be scanned meanwhile.
+    private func mount(_ assignment: LocationAssignmentState.Assignment) async {
+        guard let slot = SlotMount.slot(forLocationNamed: assignment.locationName, store: store) else {
+            mountStatus = nil
+            return
+        }
+        mountStatus = String(localized: "Mounting \(assignment.spoolLabel) in \(slot.displayName())…", comment: "Status while BamBuddy mounts a spool in a printer slot. First %@ is the spool name, second the slot name.")
+        guard let result = await SlotMount.mountIfSlot(
+            spoolId: assignment.spoolId, locationName: assignment.locationName, store: store
+        ) else { return }
+        mountStatus = result.summary
+        if let problem = result.problem {
+            store.postSaveNotice(problem, record: assignment.spoolLabel)
         }
     }
 }
