@@ -56,3 +56,4 @@ Branch: `feat/bambuddy-mount`. Issue: https://github.com/rgstephens/SpoolKid/iss
 - [x] Tests: PrinterSlotTagTests (payload, reducer, results, gating)
 - [x] Full suite: only failures are the same ones on main (stale sign-in catalog entry; 10 UI tests checked on main)
 - [x] E2E: Printer tab → Mount a Spool… → spool 1 into AMS 1 · Slot 2; fake BamBuddy got `{ams_id 0, tray_id 1, spoolman_spool_id 1, move true}`, read-back confirmed, Spoolman location still "Shelf"
+- [x] Polish: a session opened on a slot is titled "Mount Spools" and its card reads "Printer Slot" (2 strings translated)
