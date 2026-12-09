@@ -137,3 +137,11 @@ struct PrinterKindGatingTests {
         #expect(!BamBuddyService.isActive(defaults: defaults))
     }
 }
+
+struct WelcomeGuideBamBuddyTests {
+    @Test func theGuideReportsBamBuddysConnection() {
+        #expect(WelcomeGuideView.bamBuddyStatusText(.notConfigured) == nil)
+        #expect(WelcomeGuideView.bamBuddyStatusText(.online)?.contains("Printer tab") == true)
+        #expect(WelcomeGuideView.bamBuddyStatusText(.offline("BamBuddy has no printers yet.")) == "BamBuddy has no printers yet.")
+    }
+}

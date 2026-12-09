@@ -6186,6 +6186,29 @@
         }
       }
     },
+    "Connect BamBuddy" : {
+      "comment" : "Welcome guide printer step title when the printer is a Bambu Lab one behind BamBuddy. BamBuddy is a product name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BamBuddy verbinden"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povežite BamBuddy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接 BamBuddy"
+          }
+        }
+      }
+    },
     "Connect BamBuddy to see your Bambu printer's AMS slots in the Printer tab and mount spools by scanning a spool and then a slot's location tag." : {
       "comment" : "Settings footer for the BamBuddy printer type.",
       "localizations" : {
@@ -6209,6 +6232,29 @@
         }
       }
     },
+    "Enter BamBuddy's address with its port. Leave the key empty if BamBuddy has authentication off. You can skip this and set it up later in Settings." : {
+      "comment" : "Welcome guide printer step footnote for BamBuddy.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Adresse von BamBuddy mit Port ein. Lass den Schlüssel leer, wenn die Anmeldung in BamBuddy ausgeschaltet ist. Du kannst das überspringen und später in den Einstellungen einrichten."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vnesite naslov BamBuddyja z vrati. Ključ pustite prazen, če ima BamBuddy preverjanje pristnosti izklopljeno. To lahko preskočite in nastavite pozneje v Nastavitvah."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入 BamBuddy 的地址及端口。如果 BamBuddy 关闭了身份验证，请将密钥留空。你可以先跳过，稍后在“设置”中进行设置。"
+          }
+        }
+      }
+    },
     "External %lld" : {
       "comment" : "Name of one of a Bambu printer's external spool holders when it has more than one. %lld is the holder number.",
       "localizations" : {
@@ -6228,6 +6274,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "外部 %lld"
+          }
+        }
+      }
+    },
+    "For Bambu Lab printers. See what each AMS slot holds and mount Spoolman spools into them from the Printer tab. BamBuddy sets up the slot on the printer." : {
+      "comment" : "Welcome guide printer step subtitle for BamBuddy. Bambu Lab, AMS, Spoolman and BamBuddy are product names.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Bambu-Lab-Drucker. Sieh im Tab „Drucker“, was in jedem AMS-Fach steckt, und setze Spoolman-Spulen ein. BamBuddy richtet das Fach am Drucker ein."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za tiskalnike Bambu Lab. V zavihku Tiskalnik vidite, kaj je v vsaki reži AMS, in vanje vstavite kolute iz Spoolmana. BamBuddy režo nastavi na tiskalniku."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于 Bambu Lab 打印机。在“打印机”标签页中查看每个 AMS 槽位中的耗材，并将 Spoolman 料盘装入其中。BamBuddy 会在打印机上设置该槽位。"
           }
         }
       }
